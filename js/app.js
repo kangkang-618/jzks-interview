@@ -154,8 +154,9 @@ class InterviewSystem {
         try {
             this.configureAI();
         } catch (error) {
-            alert(error.message);
-            return;
+            if (!confirm('AI接口未配置，将无法进行AI评价。是否继续面试？')) {
+                return;
+            }
         }
 
         this.subject = document.getElementById('subject-select').value;
