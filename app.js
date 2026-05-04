@@ -34,12 +34,84 @@ class InterviewSystem {
         this.subject = 'yuwen';
         this.grade = 'chuzhong';
         
+        this.recognition = null;
+        this.isRecording = false;
+        
         this.init();
     }
 
     init() {
         this.bindEvents();
+        this.initVoiceInput();
         this.showScreen('start-screen');
+    }
+
+    initVoiceInput() {
+        const voiceBtn = document.getElementById('voice-input-btn');
+        const voiceStatus = document.getElementById('voice-status');
+        const answerInput = document.getElementById('answer-input');
+        
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            this.recognition = new SpeechRecognition();
+            this.recognition.continuous = true;
+            this.recognition.interimResults = true;
+            this.recognition.lang = 'zh-CN';
+            
+            voiceStatus.textContent = '🎤 语音功能已就绪';
+            voiceStatus.classList.add('supported');
+            
+            this.recognition.onresult = (event) => {
+                let finalTranscript = '';
+                let interimTranscript = '';
+                
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript;
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+                
+                if (finalTranscript) {
+                    answerInput.value += finalTranscript;
+                }
+            };
+            
+            this.recognition.onerror = (event) => {
+                console.error('语音识别错误:', event.error);
+                this.isRecording = false;
+                voiceBtn.classList.remove('recording');
+                voiceStatus.textContent = '语音识别出错: ' + event.error;
+            };
+            
+            this.recognition.onend = () => {
+                if (this.isRecording) {
+                    this.recognition.start();
+                }
+            };
+            
+            voiceBtn.addEventListener('click', () => {
+                if (this.isRecording) {
+                    this.recognition.stop();
+                    this.isRecording = false;
+                    voiceBtn.classList.remove('recording');
+                    voiceStatus.textContent = '🎤 语音输入已停止';
+                    voiceStatus.classList.remove('listening');
+                } else {
+                    this.recognition.start();
+                    this.isRecording = true;
+                    voiceBtn.classList.add('recording');
+                    voiceStatus.textContent = '🔴 正在聆听...';
+                    voiceStatus.classList.add('listening');
+                }
+            });
+            
+        } else {
+            voiceBtn.style.display = 'none';
+            voiceStatus.textContent = '您的浏览器不支持语音识别，请使用Chrome浏览器';
+        }
     }
 
     bindEvents() {
@@ -82,8 +154,9 @@ class InterviewSystem {
         try {
             this.configureAI();
         } catch (error) {
-            alert(error.message);
-            return;
+            if (!confirm('AI接口未配置，将无法进行AI评价。是否继续面试？')) {
+                return;
+            }
         }
 
         this.subject = document.getElementById('subject-select').value;
