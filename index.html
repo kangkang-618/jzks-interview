@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教资面试AI模拟系统 - 河北省</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 教资面试AI模拟系统</h1>
+            <p class="subtitle">河北省中小学教师资格面试 - 完整流程演练</p>
+        </header>
+
+        <main>
+            <section id="start-screen" class="screen active">
+                <div class="info-card">
+                    <h2>面试流程说明</h2>
+                    <div class="process-steps">
+                        <div class="step">
+                            <span class="step-icon">1</span>
+                            <div class="step-info">
+                                <h3>结构化问答</h3>
+                                <p>5分钟 | 2道题目</p>
+                                <small>综合分析、应急应变等问题</small>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-icon">2</span>
+                            <div class="step-info">
+                                <h3>试讲</h3>
+                                <p>10分钟 | 无生试讲</p>
+                                <small>根据指定题目进行模拟教学</small>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-icon">3</span>
+                            <div class="step-info">
+                                <h3>答辩</h3>
+                                <p>5分钟 | 随机提问</p>
+                                <small>考官针对试讲内容提问</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="config-card">
+                    <h3>面试配置</h3>
+                    <div class="form-group">
+                        <label>选择科目</label>
+                        <select id="subject-select">
+                            <option value="yuwen">语文</option>
+                            <option value="shuxue">数学</option>
+                            <option value="yingyu">英语</option>
+                            <option value="wuli">物理</option>
+                            <option value="huaxue">化学</option>
+                            <option value="shengwu">生物</option>
+                            <option value="zhengzhi">道德与法治</option>
+                            <option value="lishi">历史</option>
+                            <option value="dili">地理</option>
+                            <option value="xinxi">信息技术</option>
+                            <option value="yinle">音乐</option>
+                            <option value="tiyu">体育与健康</option>
+                            <option value="meishu">美术</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>选择年级</label>
+                        <select id="grade-select">
+                            <option value="chuzhong">初中</option>
+                            <option value="gaozhong">高中</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>AI接口配置</label>
+                        <input type="text" id="api-endpoint" placeholder="API 地址（如 https://api.openai.com/v1）">
+                        <input type="text" id="api-key" placeholder="API Key" type="password">
+                        <select id="ai-model">
+                            <option value="gpt-4">GPT-4</option>
+                            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                            <option value="qwen-max">通义千问Max</option>
+                            <option value="qwen-plus">通义千问Plus</option>
+                            <option value="spark-4">讯飞星火V4</option>
+                            <option value="custom">自定义模型</option>
+                        </select>
+                    </div>
+                    <button id="start-btn" class="primary-btn">开始模拟面试</button>
+                </div>
+            </section>
+
+            <section id="interview-screen" class="screen">
+                <div class="interview-header">
+                    <div class="timer-section">
+                        <div class="current-phase" id="current-phase">结构化问答</div>
+                        <div class="timer" id="timer">05:00</div>
+                        <div class="phase-progress">
+                            <div class="phase-bar" id="phase-bar"></div>
+                        </div>
+                    </div>
+                    <div class="total-timer">
+                        <span>总计时: </span>
+                        <span id="total-timer">20:00</span>
+                    </div>
+                </div>
+
+                <div class="interview-content">
+                    <div class="question-panel" id="question-panel">
+                        <h3>当前题目</h3>
+                        <div id="question-content">
+                            <p class="placeholder">点击"下一题"获取题目</p>
+                        </div>
+                    </div>
+
+                    <div class="answer-panel" id="answer-panel">
+                        <h3>你的回答</h3>
+                        <textarea id="answer-input" placeholder="请在此输入你的回答..."></textarea>
+                        <div class="answer-actions">
+                            <button id="submit-answer" class="primary-btn">提交回答</button>
+                            <button id="next-question" class="secondary-btn">下一题</button>
+                        </div>
+                    </div>
+
+                    <div class="ai-feedback" id="ai-feedback" style="display: none;">
+                        <h3>AI点评</h3>
+                        <div id="feedback-content"></div>
+                    </div>
+                </div>
+
+                <div class="interview-footer">
+                    <button id="end-interview" class="danger-btn">结束面试</button>
+                </div>
+            </section>
+
+            <section id="result-screen" class="screen">
+                <div class="result-header">
+                    <h2>面试完成！</h2>
+                    <div class="total-score" id="total-score">待评分</div>
+                </div>
+
+                <div class="result-sections">
+                    <div class="result-card">
+                        <h3>结构化问答表现</h3>
+                        <div id="structural-score" class="score-detail"></div>
+                        <div id="structural-feedback" class="feedback-detail"></div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>试讲表现</h3>
+                        <div id="teaching-score" class="score-detail"></div>
+                        <div id="teaching-feedback" class="feedback-detail"></div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>答辩表现</h3>
+                        <div id="defense-score" class="score-detail"></div>
+                        <div id="defense-feedback" class="feedback-detail"></div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="restart-btn" class="primary-btn">重新开始</button>
+                    <button id="export-btn" class="secondary-btn">导出报告</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>教资面试AI模拟系统 v1.0 | 适用于河北省中小学教师资格面试</p>
+        </footer>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/ai-adapter.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

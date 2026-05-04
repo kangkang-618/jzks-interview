@@ -1,0 +1,13 @@
+{
+  "name": "teacher-interview-ai",
+  "version": "1.0.0",
+  "description": "教资面试AI模拟系统 - 河北省",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "dev": "python -m http.server 8080"
+  },
+  "keywords": ["教师资格", "面试模拟", "AI"],
+  "author": "",
+  "license": "MIT"
+}
