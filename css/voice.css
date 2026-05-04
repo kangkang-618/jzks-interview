@@ -1,0 +1,79 @@
+
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+}
+
+.input-wrapper textarea {
+    flex: 1;
+    width: 100%;
+    padding: 15px;
+    padding-right: 60px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1.1em;
+    resize: none;
+    font-family: inherit;
+    line-height: 1.6;
+    min-height: 120px;
+}
+
+.input-wrapper textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.voice-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.voice-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 3px 15px rgba(102, 126, 234, 0.4);
+}
+
+.voice-btn.recording {
+    animation: pulse-recording 1s infinite;
+    background: #ff4757;
+}
+
+@keyframes pulse-recording {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.voice-status {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    color: #666;
+    background: #f5f5f5;
+    display: inline-block;
+}
+
+.voice-status.listening {
+    background: #ff4757;
+    color: white;
+}
+
+.voice-status.supported {
+    background: #2ed573;
+    color: white;
+}

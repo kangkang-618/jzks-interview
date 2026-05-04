@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>教资面试AI模拟系统 - 河北省</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/voice.css">
 </head>
 <body>
     <div class="container">
@@ -114,7 +115,11 @@
 
                     <div class="answer-panel" id="answer-panel">
                         <h3>你的回答</h3>
-                        <textarea id="answer-input" placeholder="请在此输入你的回答..."></textarea>
+                        <div class="input-wrapper">
+                            <textarea id="answer-input" placeholder="请在此输入你的回答，或点击下方语音按钮开始语音输入..."></textarea>
+                            <button id="voice-input-btn" class="voice-btn" title="语音输入">🎤</button>
+                        </div>
+                        <div id="voice-status" class="voice-status"></div>
                         <div class="answer-actions">
                             <button id="submit-answer" class="primary-btn">提交回答</button>
                             <button id="next-question" class="secondary-btn">下一题</button>
